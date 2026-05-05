@@ -1,0 +1,77 @@
+@page "/register/{id:int}"
+@rendermode InteractiveServer
+@using EventEase.Models
+@using EventEase.Services
+@inject UserSessionService UserSession
+@inject AttendanceService AttendanceService
+
+<h1>Inscription à l’événement</h1>
+<p>Identifiant de l’événement : @Id</p>
+
+<EditForm Model="@registration" OnValidSubmit="@HandleRegistration" FormName="registerForm">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    <div class="mb-3">
+        <label for="fullName">Nom complet</label>
+        <InputText id="fullName" class="form-control" @bind-Value="registration.FullName" />
+        <ValidationMessage For="@(() => registration.FullName)" />
+    </div>
+
+    <div class="mb-3">
+        <label for="email">Email</label>
+        <InputText id="email" class="form-control" @bind-Value="registration.Email" />
+        <ValidationMessage For="@(() => registration.Email)" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Valider l’inscription</button>
+</EditForm>
+
+@if (!string.IsNullOrWhiteSpace(successMessage))
+{
+    <p class="text-success mt-3">@successMessage</p>
+}
+
+<h3 class="mt-4">Participants inscrits</h3>
+
+@if (attendees.Any())
+{
+    <ul>
+        @foreach (var attendee in attendees)
+        {
+            <li>@attendee.FullName - @attendee.Email</li>
+        }
+    </ul>
+}
+else
+{
+    <p>Aucun participant pour le moment.</p>
+}
+
+<NavLink href="/events" class="btn btn-secondary mt-3">
+    Retour aux événements
+</NavLink>
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+
+    private RegistrationModel registration = new();
+    private List<RegistrationModel> attendees = new();
+    private string successMessage = string.Empty;
+
+    protected override void OnParametersSet()
+    {
+        attendees = AttendanceService.GetAttendees(Id);
+    }
+
+    private void HandleRegistration()
+    {
+        UserSession.SetUser(registration.FullName, registration.Email);
+        AttendanceService.Register(Id, registration);
+
+        successMessage = $"{registration.FullName} a bien été inscrit à l’événement {Id}.";
+        registration = new RegistrationModel();
+        attendees = AttendanceService.GetAttendees(Id);
+    }
+}

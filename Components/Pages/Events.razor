@@ -1,0 +1,27 @@
+@page "/events"
+@using EventEase.Models
+
+<h1>Liste des événements :</h1>
+
+@foreach (var item in EventList)
+{
+    <EventCard Event="item" />
+}
+
+@code {
+    private List<EventItem> EventList = new();
+
+    protected override void OnInitialized()
+    {
+        for (int i = 1; i <= 20; i++)
+        {
+            EventList.Add(new EventItem
+            {
+                Id = i,
+                Name = $"Événement {i}",
+                Date = DateTime.Today.AddDays(i),
+                Location = $"Ville {i}"
+            });
+        }
+    }
+}

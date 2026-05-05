@@ -1,0 +1,26 @@
+@using EventEase.Models
+
+<div class="event-card">
+    <h3>@DisplayName</h3>
+    <p>Date : @DisplayDate</p>
+    <p>Lieu : @DisplayLocation</p>
+
+    <div class="event-card-links">
+        <NavLink href="@($"/events/{Event.Id}")">Détails</NavLink>
+        <NavLink href="@($"/register/{Event.Id}")">S’inscrire</NavLink>
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    public EventItem Event { get; set; } = new();
+
+    private string DisplayName =>
+        string.IsNullOrWhiteSpace(Event.Name) ? "Événement sans nom" : Event.Name;
+
+    private string DisplayLocation =>
+        string.IsNullOrWhiteSpace(Event.Location) ? "Lieu non renseigné" : Event.Location;
+
+    private string DisplayDate =>
+        Event.Date == default ? "Date non disponible" : Event.Date.ToShortDateString();
+}

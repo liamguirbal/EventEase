@@ -1,0 +1,19 @@
+@page "/"
+@using EventEase.Services
+@inject UserSessionService UserSession
+
+<h1>Bienvenue sur EventEase</h1>
+<p>Découvrez et gérez facilement vos événements sociaux et professionnels.</p>
+
+@if (UserSession.IsRegistered)
+{
+    <p>Session active : @UserSession.UserName (@UserSession.UserEmail)</p>
+}
+else
+{
+    <p>Aucune session utilisateur active.</p>
+}
+
+<NavLink href="/events" class="btn btn-primary">
+    Parcourir les événements
+</NavLink>

@@ -1,0 +1,63 @@
+@page "/events/{id:int}"
+@using EventEase.Models
+@using EventEase.Services
+@inject AttendanceService AttendanceService
+
+<h1>Détails de l’événement</h1>
+
+@if (SelectedEvent is not null)
+{
+    <h3>@SelectedEvent.Name</h3>
+    <p>Date : @SelectedEvent.Date.ToShortDateString()</p>
+    <p>Lieu : @SelectedEvent.Location</p>
+
+    <NavLink href="@($"/register/{SelectedEvent.Id}")" class="btn btn-primary">
+        S’inscrire
+    </NavLink>
+
+    <h4 class="mt-4">Participants</h4>
+
+    @if (attendees.Any())
+    {
+        <ul>
+            @foreach (var attendee in attendees)
+            {
+                <li>@attendee.FullName - @attendee.Email</li>
+            }
+        </ul>
+    }
+    else
+    {
+        <p>Aucun participant inscrit.</p>
+    }
+
+    <NavLink href="/events" class="btn btn-secondary mt-3">
+        Retour aux événements
+    </NavLink>
+}
+else
+{
+    <p class="text-danger">Événement introuvable.</p>
+    <NavLink href="/events" class="btn btn-secondary">Retour aux événements</NavLink>
+}
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+
+    private EventItem? SelectedEvent;
+    private List<RegistrationModel> attendees = new();
+
+    private List<EventItem> EventList = new()
+    {
+        new() { Id = 1, Name = "Conférence Tech", Date = new DateTime(2026, 6, 10), Location = "Paris" },
+        new() { Id = 2, Name = "Mariage Élégance", Date = new DateTime(2026, 7, 5), Location = "Lyon" },
+        new() { Id = 3, Name = "Soirée Réseau Pro", Date = new DateTime(2026, 9, 18), Location = "Strasbourg" }
+    };
+
+    protected override void OnParametersSet()
+    {
+        SelectedEvent = EventList.FirstOrDefault(e => e.Id == Id);
+        attendees = AttendanceService.GetAttendees(Id);
+    }
+}
