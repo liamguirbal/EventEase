@@ -83,3 +83,4 @@ C:\Users\liamg\Desktop\C#\EventEase\EventEase\obj\Debug\net10.0\refint\EventEase
 C:\Users\liamg\Desktop\C#\EventEase\EventEase\obj\Debug\net10.0\EventEase.pdb
 C:\Users\liamg\Desktop\C#\EventEase\EventEase\obj\Debug\net10.0\EventEase.genruntimeconfig.cache
 C:\Users\liamg\Desktop\C#\EventEase\EventEase\obj\Debug\net10.0\ref\EventEase.dll
+C:\Users\liamg\Desktop\C#\EventEase\EventEase\obj\Debug\net10.0\EventEase.sourcelink.json
